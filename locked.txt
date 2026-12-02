@@ -1,1 +1,4 @@
 # sha256  path. Statements locked after their A<->B PR merged. Lines are only ever added (scripts/gate.py, check 6).
+0cd34b35e74d0d09824ee5be76b99a5c9b3480f0cd83b5bbf7c76552c9388307  Theorems/TennenbaumTheorem/A.lean
+a08ffd840b669e178bfde7c93cee88a05df6a0618cddf18516591a0e34a903df  Theorems/TennenbaumTheorem/B.lean
+02f1592e04597dcbde3385f84ea68adf86ef3443b41920ab2c04d0b2f8544677  Theorems/TennenbaumTheorem/Equiv.lean
