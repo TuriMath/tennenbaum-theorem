@@ -50,9 +50,9 @@ inductive Rel : ℕ → Type
 /-- The first-order language of PA, `{0, 1, +, ×, <}`. -/
 def L : Language := ⟨Func, Rel⟩
 
-/-! ## Term and formula syntax -/
+/-! ## Terms and formulas -/
 
-section Syntax
+section TermsAndFormulas
 
 variable {α : Type} {n : ℕ}
 
@@ -69,7 +69,7 @@ def lt (t s : L.Term (α ⊕ Fin n)) : L.BoundedFormula α n :=
 def le (t s : L.Term (α ⊕ Fin n)) : L.BoundedFormula α n :=
   lt t s ⊔ (t =' s)
 
-end Syntax
+end TermsAndFormulas
 
 /-! ## Peano arithmetic (Kaye 1991, Ch. 2) -/
 
