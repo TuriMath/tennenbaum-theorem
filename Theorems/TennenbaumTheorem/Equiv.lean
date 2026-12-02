@@ -712,6 +712,11 @@ def equivOfIso {M M' : Type} [A.L.Structure M] [A.L.Structure M'] (i : Iso (ofL 
 
 end Final
 
+end TuriMath.TennenbaumTheorem.Equiv
+
+namespace TuriMath.TennenbaumTheorem
+open FirstOrder Language TuriMath.TennenbaumTheorem.Equiv TuriMath.TennenbaumTheorem.B
+
 /-- **Equivalence of statements A and B.** Each direction takes the other statement as hypothesis
 and applies it to the corresponding structure on `ℕ`, using that `IsModelPA` (B) and `⊨ PA` (A)
 agree (`model_iff`) and that `≃[L]` and `Iso` correspond (`isoOfEquiv`, `equivOfIso`). -/
@@ -739,4 +744,4 @@ theorem equiv : A.Statement ↔ B.Statement := by
     exact hns ⟨@Language.Equiv.comp A.L ℕ ℕ A.stdModel I M _ e
       (@Language.Equiv.symm A.L ℕ ℕ I A.stdModel (@equivOfIso ℕ ℕ I A.stdModel i))⟩
 
-end TuriMath.TennenbaumTheorem.Equiv
+end TuriMath.TennenbaumTheorem
