@@ -1,0 +1,14 @@
+{
+  "slug": "TennenbaumTheorem",
+  "issue": "TuriMath/tennenbaum-theorem#1",
+  "tier": 3,
+  "source": "Kaye, Models of Peano Arithmetic (1991), Ch. 11; Tennenbaum (1959); Wikipedia, Tennenbaum's theorem",
+  "statement_provenance": "blind-double",
+  "verdict": "proved",
+  "attempts": {"formalize_rounds": 1, "equiv": 2, "prove": 1},
+  "mathlib_lemmas": ["Nat.beta", "Nat.unbeta", "Nat.beta_unbeta_coe", "Nat.Partrec.Code.evaln", "Nat.Partrec.Code.primrec_evaln", "Nat.Partrec.Code.evaln_complete", "Nat.Partrec.Code.evaln_sound", "Nat.Partrec.Code.exists_code", "Nat.Primrec'", "Nat.Primrec'.prim_iff₂", "Partrec.rfind", "ComputablePred.computable_iff"],
+  "calibration": false,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "notes": "Proved B.Statement (hand-built syntax) and transported to A.Statement by the locked equivalence. Pieces: definability calculus with injective renaming (Df); a model of PA as a discretely ordered semiring (Arith, Num); representability of every Nat.Primrec' function by a formula with Goedel beta-sequences, functional in all models by induction (Repr); overspill and coding the sets of first halting stages (Tenn); recursive inseparability via the diagonal program (Insep); decoding the code by a total search using division with remainder in the model (Final). No MRDP and no arithmetised Kleene T-predicate: disjointness of the two sets holds in every model because the representing relation of a function is functional, using first-stage sets instead of evaln monotonicity."
+}
