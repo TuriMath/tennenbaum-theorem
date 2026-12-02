@@ -7,3 +7,6 @@ import Theorems.TennenbaumTheorem.Arith
 import Theorems.TennenbaumTheorem.Num
 import Theorems.TennenbaumTheorem.Repr
 import Theorems.TennenbaumTheorem.Tenn
+import Theorems.TennenbaumTheorem.Insep
+import Theorems.TennenbaumTheorem.Final
+import Theorems.TennenbaumTheorem.Proof

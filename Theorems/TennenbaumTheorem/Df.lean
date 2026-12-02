@@ -1,7 +1,7 @@
 import Theorems.TennenbaumTheorem.Equiv
 
 /-!
-# Definable predicates on assignments (statement-B syntax)
+# Definable predicates on assignments (statement-B formulas)
 
 `DfA S R` : the predicate `R` on assignments `ℕ → N` is defined by some formula of statement B's
 language. Closure lemmas: connectives, quantifiers, injective renaming of variables, atoms.
