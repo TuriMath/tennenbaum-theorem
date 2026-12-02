@@ -212,5 +212,54 @@ lemma PAModel.seq_unique (a b a' b' c : N)
     have hic : i < c := lt_of_lt_of_le (lt_add_one i) (by simpa [v0] using hi')
     exact step i hic (ih hic.le) u u' h1 h2
 
+/-- a nonstandard element exceeds every numeral -/
+lemma PAModel.nonstd_gt {x : N} (hx : ∀ k : ℕ, x ≠ (k : N)) (k : ℕ) : (k : N) < x := by
+  by_contra hle
+  push Not at hle
+  have h1 : x < ((k + 1 : ℕ) : N) := by push_cast; exact lt_of_le_of_lt hle (lt_add_one _)
+  obtain ⟨j, -, hj⟩ := hN.lt_natCast h1
+  exact hx j hj
+
+/-- **Overspill.** -/
+lemma PAModel.overspill {P : (ℕ → N) → Prop} (hP : DfA (stdStr N) P) {i j : ℕ} (hij : i ≠ j)
+    (hind : ∀ w a, P (Function.update w j a) ↔ P w)
+    (hstd : ∀ w (k : ℕ), P (Function.update w i (k : N))) {e : N} (he : ∀ k : ℕ, e ≠ (k : N))
+    (v : ℕ → N) : ∃ c : N, (∀ k : ℕ, (k : N) < c) ∧ P (Function.update v i c) := by
+  let R : (ℕ → N) → Prop := fun w => ∀ y, y ≤ w j → P (Function.update w i y)
+  have hR : DfA (stdStr N) R := by
+    refine DfA.congr (DfA.all i (((DfA.atom_lt i j).or (DfA.atom_eq i j)).imp hP)) fun w => ?_
+    simp only [R, stdStr, Function.update_self, Function.update_of_ne hij.symm]
+    refine forall_congr' fun y => ?_
+    rw [le_iff_lt_or_eq]
+  have hcomm : ∀ (w : ℕ → N) (a b : N), Function.update (Function.update w j a) i b =
+      Function.update (Function.update w i b) j a := fun w a b => Function.update_comm hij.symm _ _ _
+  have hRP : ∀ w x, R (Function.update w j x) → P (Function.update w i x) := by
+    intro w x hRx
+    have := hRx x (by simp)
+    rwa [hcomm, hind] at this
+  by_cases hstep : ∀ x, R (Function.update v j x) → R (Function.update v j (x + 1))
+  · have base : R (Function.update v j 0) := by
+      intro y hy
+      have hy0 : y = 0 := le_antisymm (by simpa using hy) (hN.nonneg y)
+      subst hy0
+      rw [hcomm, hind]
+      simpa using hstd v 0
+    have all := hN.ind_df hR v j (by simpa using base) (fun a ha => by simpa using hstep a (by simpa using ha))
+    refine ⟨e, hN.nonstd_gt he, ?_⟩
+    exact hRP v e (all e)
+  · push Not at hstep
+    obtain ⟨x, hx, hx'⟩ := hstep
+    have hxns : ∀ k : ℕ, x ≠ (k : N) := by
+      intro k hk
+      apply hx'
+      intro y hy
+      simp only [Function.update_self, hk] at hy
+      have h2 : y < ((k + 1 + 1 : ℕ) : N) := by
+        push_cast; exact lt_of_le_of_lt hy (lt_add_one _)
+      obtain ⟨y', -, hy'⟩ := hN.lt_natCast h2
+      subst hy'
+      rw [hcomm, hind]
+      exact hstd v y'
+    exact ⟨x, hN.nonstd_gt hxns, hRP v x hx⟩
 end Numerals
 end TuriMath.TennenbaumTheorem.Num

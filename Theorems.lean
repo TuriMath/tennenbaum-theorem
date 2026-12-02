@@ -6,3 +6,4 @@ import Theorems.TennenbaumTheorem.Df
 import Theorems.TennenbaumTheorem.Arith
 import Theorems.TennenbaumTheorem.Num
 import Theorems.TennenbaumTheorem.Repr
+import Theorems.TennenbaumTheorem.Tenn
